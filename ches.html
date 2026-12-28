@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="mobile-web-app-capable" content="yes">
+<title>شطرنج محمد الأمين</title>
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/chessboard-js/1.0.0/chessboard-1.0.0.min.css">
+<style>
+body{background:#111;color:#fff;text-align:center;font-family:Arial;padding:15px;margin:0}
+#board{width:95vw;max-width:420px;margin:15px auto}
+button{background:#f5c518;border:0;padding:12px 25px;border-radius:10px;font-size:18px;font-weight:bold;margin:5px}
+#splash{position:fixed;inset:0;background:linear-gradient(135deg,#111,#3a2a00);display:flex;flex-direction:column;align-items:center;justify-content:center;z-index:100}
+#splash .icon{font-size:100px}
+#splash h1{color:#f5c518;font-size:38px;margin:10px}
+.bar{width:220px;height:10px;background:#444;border-radius:20px;overflow:hidden}
+.bar div{height:100%;width:0;background:#f5c518;animation:load 2.5s forwards}
+@keyframes load{to{width:100%}}
+#surprise{position:fixed;inset:0;background:rgba(0,0,0,.95);display:none;flex-direction:column;align-items:center;justify-content:center;z-index:99;padding:20px}
+#surprise h1{color:#f5c518;font-size:36px}
+#surprise p{font-size:23px;line-height:1.9}
+</style>
+</head>
+<body>
+<div id="splash">
+<div class="icon">♟️</div>
+<h1>محمد الأمين</h1>
+<h2>مقدمة مني أنا عبدالقادر عمر</h2>
+<div class="bar"><div></div></div>
+</div>
+<div id="surprise">
+<div style="font-size:80px">🎁</div>
+<h1>مفاجأة مني!</h1>
+<p>مقدمة مني أنا <b>عبدالقادر عمر</b><br>إلى صديقي الغالي<br><b style="color:#f5c518;font-size:30px">محمد الأمين</b><br>وصديقي الغالي<br><b style="color:#f5c518;font-size:30px">نصر الدين قراص</b> ❤️</p>
+<button onclick="document.getElementById('surprise').style.display='none'">🎮 افتحوا الهدية</button>
+</div>
+<script>
+var pts=0;
+setTimeout(function(){
+document.getElementById('splash').style.display='none';
+document.getElementById('surprise').style.display='flex';
+if(window.confetti)confetti({particleCount:200,spread:110,origin:{y:.6}});
+},2600);
+function showPts(){
+var n=Math.min(5,Math.floor(pts/3)),s='';
+for(var i=0;i<5;i++)s+=(i<n)?'⭐':'☆';
+document.getElementById('points').innerText='النقاط: '+pts+' '+s;
+}
+</script>
+<h2>♟️ محمد الأمين ونصر الدين قراص</h2>
+<p>مقدمة من عبدالقادر عمر 🎁</p>
+<button onclick="alert('دوس النقط التلاتة فوق في المتصفح واختار: إضافة إلى الشاشة الرئيسية. بعد التثبيت لما تفتح البرنامج حتظهر المفاجأة')">⬇️ تثبيت البرنامج</button>
+<p id="status" style="font-size:22px">دور محمد الأمين ⚪</p>
+<p id="points" style="font-size:22px">النقاط: 0 ☆☆☆☆☆</p>
+<div id="board"></div>
+<button onclick="game.reset();board.start();pts=0;showPts();document.getElementById('status').innerText='🎉 بدأت لعبة جديدة! دور محمد الأمين ⚪'">لعبة جديدة</button>
+<br>
+<a href="https://wa.me/249960150146" target="_blank" style="display:inline-block;background:#25D366;color:#fff;padding:12px 25px;border-radius:10px;font-size:18px;font-weight:bold;text-decoration:none;margin:8px">💬 واتساب عبدالقادر عمر<br>0960150146</a>
+<p style="color:#aaa;font-size:15px">© حقوق النشر محفوظة<br>عبدالقادر عمر</p>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jquery/3.7.1/jquery.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/chess.js/0.10.3/chess.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/chessboard-js/1.0.0/chessboard-1.0.0.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.9.3/dist/confetti.browser.min.js"></script>
+<script>
+var game=new Chess();
+var val={p:1,n:3,b:3,r:5,q:9,k:100};
+function onDrop(s,t){
+var m=game.move({from:s,to:t,promotion:'q'});
+if(m===null) return 'snapback';
+if(m.captured&&m.color=='w'){
+pts+=val[m.captured];showPts();
+if(window.confetti)confetti({particleCount:80,spread:80,origin:{y:.7}});
+}
+var turn=game.turn()==='w'?'دور محمد الأمين ⚪':'دور نصر الدين قراص ⚫';
+if(game.in_checkmate()){turn='كش مات! 🏆';if(window.confetti)confetti({particleCount:250,spread:120});}
+else if(game.in_draw()) turn='تعادل';
+else if(game.in_check()) turn+=' - كش! ⚠️';
+document.getElementById('status').innerText=turn;
+}
+function onSnapEnd(){board.position(game.fen());}
+var board=Chessboard('board',{draggable:true,position:'start',onDrop:onDrop,onSnapEnd:onSnapEnd,pieceTheme:'https://chessboardjs.com/img/chesspieces/wikipedia/{piece}.png'});
+</script>
+</body>
+</html>
